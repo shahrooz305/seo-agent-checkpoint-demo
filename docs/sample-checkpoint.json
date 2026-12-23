@@ -1,0 +1,39 @@
+{
+  "completed_slugs": [
+    "book-driving-test",
+    "change-driving-test",
+    "driving-test-cost",
+    "cancel-driving-test",
+    "driving-test",
+    "check-driving-test"
+  ],
+  "row_count": 6,
+  "runs": [
+    {
+      "run": 1,
+      "browser_pid": 904831,
+      "started_at_utc": "2026-12-23T01:10:10+00:00",
+      "completed_this_run": [
+        "book-driving-test",
+        "change-driving-test",
+        "driving-test-cost"
+      ],
+      "stopped_early": true,
+      "ended_at_utc": "2026-12-23T01:10:13+00:00"
+    },
+    {
+      "run": 2,
+      "browser_pid": 904947,
+      "started_at_utc": "2026-12-23T01:10:14+00:00",
+      "completed_this_run": [
+        "cancel-driving-test",
+        "driving-test",
+        "check-driving-test"
+      ],
+      "stopped_early": false,
+      "ended_at_utc": "2026-12-23T01:10:16+00:00"
+    }
+  ],
+  "last_browser_pid": 904947,
+  "updated_at_utc": "2026-12-23T01:10:16+00:00"
+}

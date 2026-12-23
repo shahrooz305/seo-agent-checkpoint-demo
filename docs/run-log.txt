@@ -1,0 +1,126 @@
+$ python agent.py --reset --stop-after 3 --screenshot docs/run1-before-restart.png
+[reset] removed previous report and checkpoint
+=== Run 1 started 2026-12-23T01:10:10+00:00 ===
+[checkpoint] none found, starting from the first keyword
+[browser] launched persistent Chromium, profile=browser-profile/, browser PID=904831
+[saved] 1/6 book-driving-test: HTTP 200 | title="Book your driving test - GOV.UK" | words=562 | PID 904831
+[saved] 2/6 change-driving-test: HTTP 200 | title="Change your driving test appointment - GOV.UK" | words=901 | PID 904831
+[saved] 3/6 driving-test-cost: HTTP 200 | title="Driving test costs - GOV.UK" | words=464 | PID 904831
+[stop-after 3] simulated stop: 3 done, 3 remaining
+[screenshot] saved docs/run1-before-restart.png
+[browser] closed persistent Chromium (PID 904831); process still alive: False
+[report] output/keyword_report.csv has 3 row(s), 3 unique slug(s)
+[paused] 3 keyword(s) left; run again to resume
+=== Run 1 finished 2026-12-23T01:10:13+00:00 ===
+
+$ cat output/checkpoint.json
+{
+  "completed_slugs": [
+    "book-driving-test",
+    "change-driving-test",
+    "driving-test-cost"
+  ],
+  "row_count": 3,
+  "runs": [
+    {
+      "run": 1,
+      "browser_pid": 904831,
+      "started_at_utc": "2026-12-23T01:10:10+00:00",
+      "completed_this_run": [
+        "book-driving-test",
+        "change-driving-test",
+        "driving-test-cost"
+      ],
+      "stopped_early": true,
+      "ended_at_utc": "2026-12-23T01:10:13+00:00"
+    }
+  ],
+  "last_browser_pid": 904831,
+  "updated_at_utc": "2026-12-23T01:10:13+00:00"
+}
+$ cat output/keyword_report.csv
+n,slug,keyword,url,http_status,title,meta_description,meta_description_source,h1,word_count,collected_at_utc,browser_pid
+1,book-driving-test,book driving test,https://www.gov.uk/book-driving-test,200,Book your driving test - GOV.UK,"Book your official DVSA practical driving test for cars from £62, or other types of practical driving tests, including motorcycle and driving instructor tests.",meta[property=og:description],Book your driving test,562,2026-12-23T01:10:11+00:00,904831
+2,change-driving-test,change driving test date,https://www.gov.uk/change-driving-test,200,Change your driving test appointment - GOV.UK,"Find an earlier practical driving test, move it to a later date or change your test centre: how changes work, refunds and how much notice you need to give.",meta[property=og:description],Change your driving test appointment,901,2026-12-23T01:10:12+00:00,904831
+3,driving-test-cost,driving test cost,https://www.gov.uk/driving-test-cost,200,Driving test costs - GOV.UK,"The cost of theory tests and driving tests for cars, lorries, buses, motorcycles and other vehicles",meta[name=description],Driving test costs,464,2026-12-23T01:10:13+00:00,904831
+
+$ ps -axo pid=,args= | grep -- '--user-data-dir=.*/browser-profile' | grep -v grep   # expect no browser process left
+(no browser process running)
+
+$ python agent.py --screenshot docs/run2-after-restart.png
+=== Run 2 started 2026-12-23T01:10:13+00:00 ===
+[checkpoint] found output/checkpoint.json: 3 keyword(s) already completed: book-driving-test, change-driving-test, driving-test-cost
+[skip] book-driving-test (already in report)
+[skip] change-driving-test (already in report)
+[skip] driving-test-cost (already in report)
+[browser] launched persistent Chromium, profile=browser-profile/, browser PID=904947
+[saved] 4/6 cancel-driving-test: HTTP 200 | title="Cancel your driving test - GOV.UK" | words=711 | PID 904947
+[saved] 5/6 driving-test: HTTP 200 | title="Driving test: cars: Booking your test - GOV.UK" | words=341 | PID 904947
+[saved] 6/6 check-driving-test: HTTP 200 | title="Check your driving test appointment details - GOV.UK" | words=397 | PID 904947
+[screenshot] saved docs/run2-after-restart.png
+[browser] closed persistent Chromium (PID 904947); process still alive: False
+[report] output/keyword_report.csv has 6 row(s), 6 unique slug(s)
+[done] keyword report complete
+=== Run 2 finished 2026-12-23T01:10:16+00:00 ===
+
+$ cat output/checkpoint.json
+{
+  "completed_slugs": [
+    "book-driving-test",
+    "change-driving-test",
+    "driving-test-cost",
+    "cancel-driving-test",
+    "driving-test",
+    "check-driving-test"
+  ],
+  "row_count": 6,
+  "runs": [
+    {
+      "run": 1,
+      "browser_pid": 904831,
+      "started_at_utc": "2026-12-23T01:10:10+00:00",
+      "completed_this_run": [
+        "book-driving-test",
+        "change-driving-test",
+        "driving-test-cost"
+      ],
+      "stopped_early": true,
+      "ended_at_utc": "2026-12-23T01:10:13+00:00"
+    },
+    {
+      "run": 2,
+      "browser_pid": 904947,
+      "started_at_utc": "2026-12-23T01:10:14+00:00",
+      "completed_this_run": [
+        "cancel-driving-test",
+        "driving-test",
+        "check-driving-test"
+      ],
+      "stopped_early": false,
+      "ended_at_utc": "2026-12-23T01:10:16+00:00"
+    }
+  ],
+  "last_browser_pid": 904947,
+  "updated_at_utc": "2026-12-23T01:10:16+00:00"
+}
+$ cat output/keyword_report.csv
+n,slug,keyword,url,http_status,title,meta_description,meta_description_source,h1,word_count,collected_at_utc,browser_pid
+1,book-driving-test,book driving test,https://www.gov.uk/book-driving-test,200,Book your driving test - GOV.UK,"Book your official DVSA practical driving test for cars from £62, or other types of practical driving tests, including motorcycle and driving instructor tests.",meta[property=og:description],Book your driving test,562,2026-12-23T01:10:11+00:00,904831
+2,change-driving-test,change driving test date,https://www.gov.uk/change-driving-test,200,Change your driving test appointment - GOV.UK,"Find an earlier practical driving test, move it to a later date or change your test centre: how changes work, refunds and how much notice you need to give.",meta[property=og:description],Change your driving test appointment,901,2026-12-23T01:10:12+00:00,904831
+3,driving-test-cost,driving test cost,https://www.gov.uk/driving-test-cost,200,Driving test costs - GOV.UK,"The cost of theory tests and driving tests for cars, lorries, buses, motorcycles and other vehicles",meta[name=description],Driving test costs,464,2026-12-23T01:10:13+00:00,904831
+4,cancel-driving-test,cancel driving test,https://www.gov.uk/cancel-driving-test,200,Cancel your driving test - GOV.UK,"Cancel your practical driving or riding test if you no longer need it: how much notice to give, getting a refund and what to do if you have to cancel at short notice.",meta[property=og:description],Cancel your driving test,711,2026-12-23T01:10:15+00:00,904947
+5,driving-test,driving test,https://www.gov.uk/driving-test,200,Driving test: cars: Booking your test - GOV.UK,"When to book your car driving test, what to take with you, what happens during the test, major and minor faults, and what happens if your test is cancelled.",meta[name=description],Driving test: cars,341,2026-12-23T01:10:15+00:00,904947
+6,check-driving-test,check driving test appointment,https://www.gov.uk/check-driving-test,200,Check your driving test appointment details - GOV.UK,Check the date and time of your driving test appointment if you've lost or deleted your driving test confirmation email.,meta[property=og:description],Check your driving test appointment details,397,2026-12-23T01:10:16+00:00,904947
+
+$ python agent.py    # third run: everything already done, no duplicates added
+=== Run 3 started 2026-12-23T01:10:17+00:00 ===
+[checkpoint] found output/checkpoint.json: 6 keyword(s) already completed: book-driving-test, change-driving-test, driving-test-cost, cancel-driving-test, driving-test, check-driving-test
+[skip] book-driving-test (already in report)
+[skip] change-driving-test (already in report)
+[skip] driving-test-cost (already in report)
+[skip] cancel-driving-test (already in report)
+[skip] driving-test (already in report)
+[skip] check-driving-test (already in report)
+[done] all keywords already completed; nothing to do
+$ python -c "import csv; r=list(csv.DictReader(open('output/keyword_report.csv'))); print(len(r), 'rows,', len({x['slug'] for x in r}), 'unique slugs')"
+6 rows, 6 unique slugs
